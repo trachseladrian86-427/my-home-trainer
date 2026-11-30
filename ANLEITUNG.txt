@@ -1,7 +1,7 @@
-My Home Trainer – Version 6
+My Home Trainer – Version 7
 1. Im GitHub-Repository my-home-trainer alle bisherigen Dateien durch den Inhalt dieses Ordners ersetzen/hochladen.
-2. Wichtig: Ordnerstruktur beibehalten, insbesondere images/.
+2. Ordnerstruktur beibehalten, insbesondere images/.
 3. Commit direkt auf main.
 4. Nach Veröffentlichung die App auf dem Handy vollständig schliessen und erneut öffnen.
 Die Trainingsdaten werden weiterhin unter dem bisherigen localStorage-Schlüssel mht-v2 gespeichert.
-Alle zehn Übungen besitzen nun eigene lokal gespeicherte Illustrationen.
+Alle zehn Übungen zeigen die lokal gespeicherten Illustrationen sowohl im Trainingsplan als auch während der Übung.
