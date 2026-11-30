@@ -1,8 +1,8 @@
-const CACHE='my-home-trainer-v8';
+const CACHE='my-home-trainer-v8-warmup';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',
  './images/kniebeugen.jpg','./images/liegestuetze.jpg','./images/ausfallschritte.jpg',
  './images/plank.jpg','./images/rueckenstrecker.jpg','./images/seitstuetz.jpg',
- './images/reverse-crunch.jpg','./images/pike-pushups.jpg','./images/glute-bridge.jpg','./images/dead-bug.jpg'];
+ './images/reverse-crunch.jpg','./images/pike-pushups.jpg','./images/glute-bridge.jpg','./images/dead-bug.jpg','./images/aufwaermen.jpg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('my-home-trainer-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
