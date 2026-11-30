@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172d27"><meta name="description" content="Dein persönlicher Heimtrainings-Coach">
-<link rel="manifest" href="./manifest.webmanifest"><title>My Home Trainer V4</title>
+<link rel="manifest" href="./manifest.webmanifest"><title>My Home Trainer V5</title>
 <style>
 :root{--bg:#f2f6f3;--card:#fff;--ink:#172d27;--muted:#66776e;--green:#187653;--soft:#e4f1e9;--line:#dfe8e2;--dark:#172d27}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:82px}
@@ -41,7 +41,7 @@ header{background:linear-gradient(125deg,#102e52,#205d91);border-radius:0 0 26px
 .tag{background:#e4f1fb;color:#1c639b}
 .progress>div{background:linear-gradient(90deg,#2185c8,#28a878)}
 .exercise-art{width:100%;height:auto;min-height:0;border-radius:16px;background:linear-gradient(135deg,#f5f9fd,#e8f2fa);display:block;padding:8px;margin:12px 0}
-.exercise-art svg{display:block;width:100%;height:auto;max-height:230px}
+.exercise-art svg{display:block;width:100%;height:auto;max-height:230px}.exercise-photo{display:block;width:100%;height:auto;max-height:310px;object-fit:contain;border-radius:12px;background:#fff}
 .howto{background:#f3f8fc;border-color:#dce9f4;padding:13px}
 .phase{color:#1d6da8}
 .timer{font-size:clamp(54px,15vw,72px);color:#174f7d;margin:4px 0}
@@ -99,7 +99,7 @@ nav button.active{color:#1769aa}
 </section>
 </main>
 <nav><button class="active" data-tab="home" onclick="showTab('home')"><b>⌂</b>Start</button><button data-tab="workout" onclick="startWorkout()"><b>▶</b>Training</button><button data-tab="progressPage" onclick="showTab('progressPage')"><b>↗</b>Fortschritt</button><button data-tab="guide" onclick="showTab('guide')"><b>☰</b>Plan</button></nav>
-<footer>My Home Trainer · Version 4 · Deine Daten bleiben auf diesem Gerät.</footer>
+<footer>My Home Trainer · Version 5 · Deine Daten bleiben auf diesem Gerät.</footer>
 <script>
 const plans={
  A:[["Liegestütze","10–15 Wiederholungen","Brust, Schultern und Trizeps. Leichter: Hände auf eine stabile, rutschfeste Erhöhung setzen. Körper gerade halten.","💪"],["Kniebeugen","15–20 Wiederholungen","Füsse etwa schulterbreit. Hüfte nach hinten und unten, Knie folgen den Fussspitzen. Kontrolliert aufstehen.","🦵"],["Rückwärts-Ausfallschritte","10 je Bein","Einen Schritt nach hinten machen und kontrolliert absenken. Bei Bedarf an einer stabilen Stuhllehne festhalten.","🚶"],["Reverse Crunch","12–15 Wiederholungen","Knie zur Brust ziehen und das Becken leicht anheben. Ohne Schwung, langsam absenken.","🧘"],["Unterarmstütz (Plank)","30–40 Sekunden","Körper in einer Linie halten, Bauch anspannen und Hohlkreuz vermeiden. Bei Bedarf auf den Knien.","🧍"]],
@@ -130,6 +130,8 @@ function makeSteps(){steps=[{type:'warm',name:'Aufwärmen',dose:'3 Minuten',tip:
 function startWorkout(which){activePlan=which||((state.lastPlan==='A')?'B':'A');keepScreenOn();round=1;rounds=currentWeek()<=2?2:3;makeSteps();step=0;phase='work';showTab('workout');renderStep()}
 
 function exerciseIllustration(name){
+ const photoMap={"Liegestütze":"liegestuetze.jpg","Kniebeugen":"kniebeugen.jpg","Rückwärts-Ausfallschritte":"ausfallschritte.jpg","Unterarmstütz (Plank)":"plank.jpg","Y-T-W Rückenheben":"rueckenstrecker.jpg","Seitlicher Unterarmstütz":"seitstuetz.jpg","Reverse Crunch":"reverse-crunch.jpg","Pike Push-ups":"pike-pushups.jpg","Glute Bridge":"glute-bridge.jpg","Dead Bug":"dead-bug.jpg"};
+ if(photoMap[name]) return `<img class="exercise-photo" src="./images/${photoMap[name]}" alt="${name}: gezeichnete Übungsanleitung mit Bewegungspfeil und markierter Muskulatur" loading="eager">`;
  const poses={
  'Liegestütze':{a:'M28 60 L88 60 L116 60 M88 60 L83 87 M88 60 L97 87 M28 60 L18 83 M28 60 L20 88',b:'M190 68 L250 68 L278 68 M250 68 L244 88 M250 68 L260 88 M190 68 L180 88 M190 68 L182 91',mus:'M55 56 Q68 48 81 56'},
  'Kniebeugen':{a:'M28 42 L55 48 L66 72 L62 91 M55 48 L43 72 L40 91 M55 48 L75 58 L86 43',b:'M190 52 L220 64 L234 78 L230 92 M220 64 L202 77 L198 92 M220 64 L245 72 L260 56',mus:'M48 52 Q57 45 67 55'},

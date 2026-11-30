@@ -1,15 +1,7 @@
-MY HOME TRAINER V4
-
-Update der bestehenden GitHub-Pages-App:
-1. ZIP-Datei entpacken.
-2. Alle enthaltenen Dateien im bestehenden Repository my-home-trainer hochladen.
-3. Gleichnamige Dateien überschreiben (insbesondere index.html, sw.js und manifest.webmanifest).
-4. Änderungen auf dem Branch main speichern/committen.
-5. Auf dem Samsung die App vollständig schliessen und erneut öffnen.
-6. Falls noch V3 erscheint: Chrome öffnen, App-Webseite aufrufen und einmal aktualisieren.
-
-WICHTIG:
-- Die lokale Datenspeicherung bleibt kompatibel (localStorage-Schlüssel mht-v2).
-- Vor dem Update vorsichtshalber in der App unter Fortschritt > Daten exportieren eine Sicherung erstellen.
-- Der Timer startet automatisch; Übungen und Pausen wechseln automatisch. Pause und Weiter bleiben manuell verfügbar.
-- Die App funktioniert offline; Illustrationen sind direkt in der App eingebettet.
+My Home Trainer – Version 6
+1. Im GitHub-Repository my-home-trainer alle bisherigen Dateien durch den Inhalt dieses Ordners ersetzen/hochladen.
+2. Wichtig: Ordnerstruktur beibehalten, insbesondere images/.
+3. Commit direkt auf main.
+4. Nach Veröffentlichung die App auf dem Handy vollständig schliessen und erneut öffnen.
+Die Trainingsdaten werden weiterhin unter dem bisherigen localStorage-Schlüssel mht-v2 gespeichert.
+Alle zehn Übungen besitzen nun eigene lokal gespeicherte Illustrationen.
